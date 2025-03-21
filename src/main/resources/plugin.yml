@@ -1,0 +1,4 @@
+name: Hippoplatimus
+version: '1.0-SNAPSHOT'
+main: fr.dofsekai.hippoplatimus.Hippoplatimus
+api-version: '1.21'
