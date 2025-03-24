@@ -1,4 +1,4 @@
-package fr.dofsekai.hippoplatimus.teams.classes;
+package fr.dofsekai.hippoplatimus.models;
 
 import java.util.ArrayList;
 import java.util.List;

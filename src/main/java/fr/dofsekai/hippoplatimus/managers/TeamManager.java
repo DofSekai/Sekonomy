@@ -1,7 +1,7 @@
-package fr.dofsekai.hippoplatimus.teams;
+package fr.dofsekai.hippoplatimus.managers;
 
 import fr.dofsekai.hippoplatimus.Hippoplatimus;
-import fr.dofsekai.hippoplatimus.teams.classes.Team;
+import fr.dofsekai.hippoplatimus.models.Team;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -25,13 +25,18 @@ public class TeamManager {
     }
 
     private void loadTeams() {
-        ConfigurationSection teamsSection = this.teamConfig.getConfigurationSection("teams");
-        if (teamsSection == null) {
-            plugin.getLogger().warning("No teams defined in teams.yml!");
-            return;
+        ConfigurationSection teamsSection = null;
+        try {
+            teamsSection = this.teamConfig.getConfigurationSection("teams");
+            if (teamsSection == null) {
+                plugin.getLogger().warning("No teams defined in teams.yml!");
+                return;
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
 
-        for (String teamId : teamsSection.getKeys(false)) {
+        for (String teamId: teamsSection.getKeys(false)) {
             UUID uuid = UUID.fromString(teamId);
             ConfigurationSection teamData = teamsSection.getConfigurationSection(teamId);
             if (teamData == null) {

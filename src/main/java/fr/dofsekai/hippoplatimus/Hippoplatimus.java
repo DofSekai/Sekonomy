@@ -1,13 +1,15 @@
 package fr.dofsekai.hippoplatimus;
 
-import fr.dofsekai.hippoplatimus.services.CommandService;
-import fr.dofsekai.hippoplatimus.services.ConfigService;
-import fr.dofsekai.hippoplatimus.teams.TeamManager;
+import fr.dofsekai.hippoplatimus.managers.CommandManager;
+import fr.dofsekai.hippoplatimus.managers.ProfileManager;
+import fr.dofsekai.hippoplatimus.managers.ConfigManager;
+import fr.dofsekai.hippoplatimus.managers.TeamManager;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Hippoplatimus extends JavaPlugin {
     private static Hippoplatimus instance;
     private TeamManager teamManager;
+    private ProfileManager profileManager;
 
     @Override
     public void onEnable() {
@@ -17,16 +19,15 @@ public final class Hippoplatimus extends JavaPlugin {
             getLogger().info("The Hippoplatimus folder has been created.");
         }
 
-        this.saveDefaultConfig();
-        this.reloadConfig();
+        saveDefaultConfig();
+        reloadConfig();
 
-        CommandService commandService = new CommandService();
-        commandService.registerCommands();
+        new ConfigManager().registerConfigs();
+        new CommandManager().registerCommands();
 
-        ConfigService configService = new ConfigService();
-        configService.registerConfigs();
-
-        this.teamManager = new TeamManager();
+        teamManager = new TeamManager();
+        profileManager = new ProfileManager();
+        profileManager.registerEvents();
     }
 
     @Override
@@ -40,5 +41,9 @@ public final class Hippoplatimus extends JavaPlugin {
 
     public TeamManager getTeamManager() {
         return teamManager;
+    }
+
+    public ProfileManager getProfileManager() {
+        return profileManager;
     }
 }
