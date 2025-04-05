@@ -1,42 +1,55 @@
 package fr.dofsekai.hippoplatimus;
 
-import fr.dofsekai.hippoplatimus.managers.CommandManager;
-import fr.dofsekai.hippoplatimus.managers.ProfileManager;
-import fr.dofsekai.hippoplatimus.managers.ConfigManager;
-import fr.dofsekai.hippoplatimus.managers.TeamManager;
+import fr.dofsekai.hippoplatimus.managers.*;
+import net.luckperms.api.LuckPerms;
+import net.luckperms.api.LuckPermsProvider;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class Hippoplatimus extends JavaPlugin {
     private static Hippoplatimus instance;
+    private LuckPerms luckPerms;
+    private CommandManager commandManager;
     private TeamManager teamManager;
     private ProfileManager profileManager;
+    private LuckPermsManager luckPermsManager;
 
     @Override
     public void onEnable() {
         instance = this;
 
-        if (this.getDataFolder().mkdir()) {
+        if (getServer().getPluginManager().getPlugin("LuckPerms") != null) {
+            luckPerms = LuckPermsProvider.get();
+            luckPermsManager = new LuckPermsManager(this);
+        }
+
+        if (getDataFolder().mkdir()) {
             getLogger().info("The Hippoplatimus folder has been created.");
         }
 
-        saveDefaultConfig();
-        reloadConfig();
+        ConfigManager configManager = new ConfigManager(this);
+        configManager.loadConfigs();
 
-        new ConfigManager().registerConfigs();
-        new CommandManager().registerCommands();
+        commandManager = new CommandManager(this);
+        commandManager.loadCommands();
 
-        teamManager = new TeamManager();
-        profileManager = new ProfileManager();
+        teamManager = new TeamManager(this);
+
+        profileManager = new ProfileManager(this);
         profileManager.registerEvents();
     }
 
     @Override
     public void onDisable() {
-        // Plugin shutdown logic
+        commandManager.unloadCommands();
+        instance = null;
     }
 
     public static Hippoplatimus getInstance() {
         return instance;
+    }
+
+    public LuckPerms getLuckPerms() {
+        return luckPerms;
     }
 
     public TeamManager getTeamManager() {
@@ -45,5 +58,9 @@ public final class Hippoplatimus extends JavaPlugin {
 
     public ProfileManager getProfileManager() {
         return profileManager;
+    }
+
+    public LuckPermsManager getLuckPermsManager() {
+        return luckPermsManager;
     }
 }

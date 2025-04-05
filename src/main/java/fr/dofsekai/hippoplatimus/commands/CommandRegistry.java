@@ -4,11 +4,11 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Supplier;
 
-public class CommandFactory {
+public class CommandRegistry {
     private static final Map<String, Supplier<CustomCommand>> COMMANDS = new HashMap<>();
 
     static {
-        register("fly", TeamCommand::new);
+        register("teams", TeamCommand::new);
     }
 
     public static void register(String name, Supplier<CustomCommand> commandSupplier) {

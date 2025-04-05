@@ -19,12 +19,12 @@ public class ProfileManager {
     private final FileConfiguration profileConfig;
     private final Map<UUID, Profile> profiles;
 
-    public ProfileManager() {
-        this.plugin = Hippoplatimus.getInstance();
-        this.profileFile = new File(plugin.getDataFolder(), "profiles.yml");
-        this.profileConfig = YamlConfiguration.loadConfiguration(profileFile);
-        this.profiles = new HashMap<>();
-        this.loadProfiles();
+    public ProfileManager(Hippoplatimus plugin) {
+        this.plugin = plugin;
+        profileFile = new File(plugin.getDataFolder(), "profiles.yml");
+        profileConfig = YamlConfiguration.loadConfiguration(profileFile);
+        profiles = new HashMap<>();
+        loadProfiles();
     }
 
     private void loadProfiles() {

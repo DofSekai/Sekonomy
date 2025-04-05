@@ -1,5 +1,6 @@
 commands:
   teams:
+    enabled: true
     description: 'Gestion des équipes'
     usage: '/teams'
     permission: 'hippoplatimus.teams'
