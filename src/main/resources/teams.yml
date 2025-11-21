@@ -1,26 +1,25 @@
 # teams.yml - Configuration des équipes
 #
 # Ce fichier contient la liste des équipes avec leur chef et leurs membres.
+# Des paramétrages seront rajoutés dès que les chefs d'équipe auront mis des Homes
 # Format :
 # teams:
 #   NomDeLEquipe:
-#     leader: 'NomDuChef'
-#     home:
-#       x: 0.0
-#       y: 0.0
-#       z: 0.0
-#       pitch: 0.0
-#       yaw: 0.0
-#     members: ['Membre1', ..., 'MembreN']
+#     leader: NomDuChef
+#     members:
+#     - Membre1
+#     - ...
+#     - MembreN
 #
 # Exemple :
 teams:
   Hippoplatimus:
-    leader: 'DofSekai'
-    home:
-      x: 0
-      y: 80
-      z: 0
-      pitch: 0
-      yaw: 0
-    members: ['DofSekai', 'patrickkombouare', 'Lucas_01', 'MissWeasley']
+    leader: DofSekai
+    members:
+    - DofSekai
+    - patrickkombouare
+    - Lucas_01
+  poudlard:
+    leader: MissWeasley
+    members:
+    - MissWeasley

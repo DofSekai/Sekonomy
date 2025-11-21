@@ -1,18 +1,18 @@
-package fr.dofsekai.hippoplatimus.models;
+package fr.dofsekai.sekonomy.models;
 
 import org.bukkit.Location;
+import org.bukkit.OfflinePlayer;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 
 public class Team {
     private final String name;
-    private final UUID leader;
+    private final OfflinePlayer leader;
     private Location home;
-    private final List<UUID> members;
+    private final List<OfflinePlayer> members;
 
-    public Team(final String name, final UUID leader) {
+    public Team(final String name, final OfflinePlayer leader) {
         this.name = name;
         this.leader = leader;
         this.home = null;
@@ -23,11 +23,11 @@ public class Team {
         return name;
     }
 
-    public UUID getLeader() {
+    public OfflinePlayer getLeader() {
         return leader;
     }
 
-    public List<UUID> getMembers() {
+    public List<OfflinePlayer> getMembers() {
         return members;
     }
 
@@ -39,11 +39,7 @@ public class Team {
         this.home = home;
     }
 
-    public void addMember(final UUID uuid) {
-        members.add(uuid);
-    }
-
-    public void removeMember(final UUID uuid) {
-        members.remove(uuid);
+    public void addMember(final OfflinePlayer member) {
+        members.add(member);
     }
 }
