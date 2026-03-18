@@ -1,0 +1,10 @@
+name: Sekonomy
+version: '1.0.1'
+main: fr.dofsekai.sekonomy.Sekonomy
+api-version: '1.21'
+author: 'DofSekai'
+depend: [LuckPerms, PlaceholderAPI, XConomy]
+commands:
+  teams:
+    description: "Gestion de la team"
+    usage: "/teams"

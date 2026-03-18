@@ -1,0 +1,12 @@
+# ════════════════════════════════════════════════
+#           CONFIGURATION SEKONOMY                             
+# ════════════════════════════════════════════════
+
+commands:
+  teams:
+    home:
+      enabled: true
+    sethome:
+      enabled: true
+    delhome:
+      enabled: true
